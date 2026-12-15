@@ -1,0 +1,74 @@
+{
+  "https://graph.microsoft.com/v1.0/test/paged": {
+    "value": [ { "id": "p1" }, { "id": "p2" } ],
+    "@odata.nextLink": "https://graph.microsoft.com/v1.0/test/paged?page=2"
+  },
+  "https://graph.microsoft.com/v1.0/test/paged?page=2": {
+    "value": [ { "id": "p3" } ]
+  },
+  "https://graph.microsoft.com/v1.0/policies/claimsMappingPolicies": {
+    "value": [
+      {
+        "id": "pol-1",
+        "displayName": "Salesforce claims",
+        "isOrganizationDefault": false,
+        "definition": [ "{\"ClaimsMappingPolicy\":{\"Version\":1,\"IncludeBasicClaimSet\":\"true\"}}" ]
+      }
+    ]
+  },
+  "https://graph.microsoft.com/v1.0/policies/claimsMappingPolicies/pol-1/appliesTo": {
+    "value": [ { "id": "sp-salesforce" } ]
+  },
+  "https://graph.microsoft.com/v1.0/servicePrincipals/sp-salesforce/synchronization/jobs": {
+    "value": [
+      {
+        "id": "job-1",
+        "templateId": "scim",
+        "schedule": { "state": "Active" },
+        "status": {
+          "code": "Quarantine",
+          "quarantine": { "reason": "EncounteredBaseEscrowThreshold" },
+          "lastSuccessfulExecution": { "timeEnded": "2026-12-14T02:10:00Z" }
+        }
+      }
+    ]
+  },
+  "https://graph.microsoft.com/v1.0/servicePrincipals/sp-salesforce/synchronization/jobs/job-1/schema": {
+    "synchronizationRules": [
+      {
+        "id": "rule-1",
+        "name": "USER_PROVISIONING",
+        "priority": 1,
+        "editable": true,
+        "sourceDirectoryName": "Azure Active Directory",
+        "targetDirectoryName": "customappsso",
+        "objectMappings": [
+          {
+            "name": "Provision Users",
+            "enabled": true,
+            "sourceObjectName": "User",
+            "targetObjectName": "urn:ietf:params:scim:schemas:core:2.0:User",
+            "scope": { "groups": [] },
+            "attributeMappings": [
+              {
+                "source": { "type": "Attribute", "name": "userPrincipalName" },
+                "targetAttributeName": "userName",
+                "flowType": "Always",
+                "matchingPriority": 1
+              },
+              {
+                "source": { "type": "Function", "expression": "Join(\" \", [givenName], [surname])" },
+                "targetAttributeName": "displayName",
+                "flowType": "Always",
+                "matchingPriority": 0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "https://graph.microsoft.com/v1.0/servicePrincipals/sp-empty/synchronization/jobs": {
+    "value": []
+  }
+}

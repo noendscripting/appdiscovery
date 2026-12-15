@@ -1,0 +1,4 @@
+output/
+.env
+local.settings.json
+.azure/.preview-temp/
